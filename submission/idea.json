@@ -1,8 +1,11 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "v0 truncates the tail of the input: its range bound len(items)-size+1 never emits the final partial batch and never rejects empty input, so all three dev-chunk tasks pass the visible case but fail the evaluator's edge_empty tag.",
+  "lesson": "Chunked batches must include the final partial batch and reject a nonpositive size. Rolling means must reject an invalid window, including a window longer than the input or empty input. Deduplication must keep the first occurrence of each item in encounter order.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0"
+  ],
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 9
 }
