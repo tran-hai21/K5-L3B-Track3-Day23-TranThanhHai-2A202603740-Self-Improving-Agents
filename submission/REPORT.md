@@ -4,9 +4,9 @@
 
 | Mục | Ghi nhận |
 |---|---|
-| Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
-| Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
+| Mode và model thực dùng | mock, model `mock-model` (0 USD, không gọi mạng) |
+| Lý do chọn ngưỡng trước val | Khóa trước khi có ứng viên để kết quả val không chi phối tiêu chuẩn. `min_net_gain=4` trên 40 cặp = +10 pp, đủ rõ mà vẫn khả thi với cụm lỗi lặp; `max_broken=2` chặn việc tăng ròng che bài bị làm hỏng; `max_protected_broken=0` và `max_critical=0` bảo vệ bài quan trọng và lỗi chạy nghiêm trọng; `max_token_increase_pct=20` chặn cải thiện bằng nhồi context; `require_significance=false` vì chỉ 40 cặp, nhưng vẫn báo p và CI (alpha 0.10). |
+| Có dùng ứng viên mẫu hoặc sửa tay không | Không. Proposer tự viết từ `submission/idea.json`; ứng viên sinh bằng `run.py propose`, không sửa tay. |
 
 ## Bảng từ bằng chứng
 
